@@ -8,11 +8,11 @@ jobs:
       options: --privileged
     steps:
       - uses: actions/checkout@v7
-      - run: apt-get update && apt-get install -y live-build ca-certificates
-      - run: sh build.sh
+      - run: apt-get update && apt-get install -y live-build ca-certificates unzip
+      - run: unzip -q rocker-os.zip && sh rocker-os/build.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: shortfat-iso
+          name: rocker-os-iso
           path: |
-            *.iso
-            SHA256SUMS
+            rocker-os/*.iso
+            rocker-os/SHA256SUMS
