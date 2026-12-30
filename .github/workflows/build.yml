@@ -7,10 +7,10 @@ jobs:
       image: debian:trixie
       options: --privileged
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: apt-get update && apt-get install -y live-build ca-certificates
       - run: sh build.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shortfat-iso
           path: |
