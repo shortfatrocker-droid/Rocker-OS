@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Install Windows Package
+Exec=wine start /unix %f
+MimeType=application/x-msi;application/x-ms-installer;
+NoDisplay=true

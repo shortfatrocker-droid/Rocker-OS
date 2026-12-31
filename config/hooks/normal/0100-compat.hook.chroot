@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y wine wine64 wine32:i386 winetricks steam-installer \
+  mesa-vulkan-drivers:i386 libgl1-mesa-dri:i386
+apt-get install -y -t trixie-backports waydroid
+systemctl enable waydroid-container.service
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+update-desktop-database /usr/share/applications

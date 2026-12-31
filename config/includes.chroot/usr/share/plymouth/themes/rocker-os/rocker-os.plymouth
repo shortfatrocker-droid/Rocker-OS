@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=ROCKER-OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/rocker-os
+ScriptFile=/usr/share/plymouth/themes/rocker-os/rocker-os.script

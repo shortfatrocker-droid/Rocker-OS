@@ -1,0 +1,7 @@
+#!/bin/sh
+# Sets the wallpaper once per user; later changes by the user are kept.
+mark="$HOME/.config/rocker-os-wallpaper-set"
+[ -e "$mark" ] && exit 0
+sleep 5
+mkdir -p "$HOME/.config"
+plasma-apply-wallpaperimage /usr/share/wallpapers/rocker-os && touch "$mark"

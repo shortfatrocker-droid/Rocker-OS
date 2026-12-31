@@ -1,0 +1,11 @@
+#!/bin/sh
+# OpenIPC Viewer (MIT): IP camera viewer and recorder, pinned and checksummed.
+set -e
+curl -fsSL --retry 3 -o /tmp/viewer.tgz https://github.com/OpenIPC/viewer/releases/download/v0.4.21/openipc-viewer-linux-x64.tar.gz
+echo "f45730b06ba96dec580b3d7f0129887ee3af7e85f32eb9d2d0d59a98fced4252  /tmp/viewer.tgz" | sha256sum -c -
+mkdir -p /opt/openipc-viewer
+tar xzf /tmp/viewer.tgz -C /opt/openipc-viewer --no-same-owner
+chmod -R a+rX /opt/openipc-viewer
+chmod 755 /opt/openipc-viewer/OpenIPC.Viewer
+rm /tmp/viewer.tgz
+ln -s /opt/openipc-viewer/OpenIPC.Viewer /usr/local/bin/ipcam-viewer

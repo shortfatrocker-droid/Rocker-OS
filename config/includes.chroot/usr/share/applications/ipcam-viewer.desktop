@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=IP Camera Viewer
+Exec=ipcam-viewer
+Icon=camera-web
+Categories=AudioVideo;Video;

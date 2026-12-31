@@ -1,0 +1,8 @@
+[Default Applications]
+application/x-ms-dos-executable=rocker-os-exe.desktop
+application/x-msdownload=rocker-os-exe.desktop
+application/x-msdos-program=rocker-os-exe.desktop
+application/vnd.microsoft.portable-executable=rocker-os-exe.desktop
+application/x-msi=rocker-os-msi.desktop
+application/x-ms-installer=rocker-os-msi.desktop
+application/vnd.android.package-archive=rocker-os-apk.desktop

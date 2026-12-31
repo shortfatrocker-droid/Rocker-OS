@@ -1,0 +1,22 @@
+---
+componentName: rocker-os
+welcomeStyleCalamares: false
+strings:
+  productName: ROCKER-OS
+  shortProductName: rocker-os
+  version: "0.4"
+  shortVersion: "0.4"
+  versionedName: ROCKER-OS 0.4
+  shortVersionedName: rocker-os 0.4
+  bootloaderEntryName: rocker-os
+images:
+  productLogo: title-dark.png
+  productIcon: logo.png
+  productWelcome: welcome.png
+slideshow: show.qml
+slideshowAPI: 2
+style:
+  SidebarBackground: "#0a0a0a"
+  SidebarText: "#ffffff"
+  SidebarTextCurrent: "#0a0a0a"
+  SidebarBackgroundCurrent: "#ff7a1a"

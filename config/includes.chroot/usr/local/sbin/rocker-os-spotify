@@ -1,0 +1,7 @@
+#!/bin/sh
+# Installs Spotify from Flathub on an installed system, once.
+grep -q 'boot=live' /proc/cmdline && exit 0
+mark=/var/lib/rocker-os/spotify
+[ -e "$mark" ] && exit 0
+flatpak install --system -y --noninteractive flathub com.spotify.Client || exit 1
+mkdir -p /var/lib/rocker-os && touch "$mark"

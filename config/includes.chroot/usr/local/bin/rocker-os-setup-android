@@ -1,0 +1,8 @@
+#!/bin/sh
+# One-time download of the Android system image (needs internet).
+if pkexec waydroid init && pkexec systemctl restart waydroid-container; then
+  kdialog --msgbox "Android is ready."
+else
+  kdialog --error "Android setup failed. Check your internet connection and try again."
+  exit 1
+fi

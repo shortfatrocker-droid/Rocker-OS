@@ -11,12 +11,15 @@ chmod +x config/hooks/normal/* config/includes.chroot/usr/local/bin/*
 mkdir -p config/bootloaders
 cp -an /usr/share/live/build/bootloaders/. config/bootloaders/
 find config/bootloaders -name 'splash.svg*' -delete
+# Names shown in the boot menus
+grep -rIl 'Debian' config/bootloaders | xargs -r sed -i 's/Debian GNU\/Linux/ROCKER-OS/g; s/Debian/ROCKER-OS/g'
 lb config --distribution trixie --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --binary-images iso-hybrid --debian-installer none \
   --iso-volume ROCKER-OS \
   --image-name rocker-os-media-os \
-  --bootappend-live "boot=live components quiet splash"
+  --iso-application ROCKER-OS --iso-publisher ROCKER-OS \
+  --bootappend-live "boot=live components quiet splash hostname=rocker-os username=rocker user-fullname=ROCKER-OS"
 lb build
 ls ./*.iso >/dev/null
 sha256sum ./*.iso > SHA256SUMS

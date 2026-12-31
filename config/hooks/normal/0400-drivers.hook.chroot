@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+chmod 755 /usr/local/sbin/rocker-os-drivers
+systemctl enable rocker-os-drivers.service

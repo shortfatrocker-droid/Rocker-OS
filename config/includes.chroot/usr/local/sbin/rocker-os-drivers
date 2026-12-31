@@ -1,0 +1,27 @@
+#!/bin/sh
+# Finds extra drivers. Runs again only when the hardware changes.
+export DEBIAN_FRONTEND=noninteractive
+grep -q 'boot=live' /proc/cmdline && exit 0
+state=/var/lib/rocker-os
+hw=$(lspci -n | sha256sum | cut -d' ' -f1)
+[ "$(cat $state/hardware 2>/dev/null)" = "$hw" ] && exit 0
+apt-get -o DPkg::Lock::Timeout=300 update || exit 1
+ok=1
+apt_install() { apt-get -o DPkg::Lock::Timeout=300 install -y "$@"; }
+
+# Firmware for devices that still need it
+if apt_install isenkram-cli; then isenkram-autoinstall-firmware || ok=0; else ok=0; fi
+
+# NVIDIA. Skipped with Secure Boot on, where the module may be refused.
+if lspci | grep -Ei 'vga|3d' | grep -qi nvidia; then
+  if mokutil --sb-state 2>/dev/null | grep -q 'SecureBoot enabled'; then
+    echo "Secure Boot is on: NVIDIA driver not installed."
+  else
+    echo 'deb http://deb.debian.org/debian trixie contrib non-free' > /etc/apt/sources.list.d/rocker-os-nonfree.list
+    apt-get -o DPkg::Lock::Timeout=300 update && apt_install nvidia-detect || ok=0
+    pkg=$(nvidia-detect 2>/dev/null | grep -oE 'nvidia-(tesla-[0-9]+-)?driver' | head -n1)
+    if [ -n "$pkg" ]; then apt_install linux-headers-amd64 "$pkg" || ok=0; fi
+  fi
+fi
+
+if [ "$ok" = 1 ]; then mkdir -p $state && echo "$hw" > $state/hardware; fi

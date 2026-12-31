@@ -1,0 +1,10 @@
+#!/bin/sh
+# Rename the "Install Debian" launcher (menu and live desktop icon).
+set -e
+files=$(grep -rl '^Name=Install Debian' /usr/share/applications)
+for f in $files; do
+  sed -i -e '/^Name\[/d' -e '/^GenericName\[/d' -e '/^Comment\[/d' \
+    -e 's/^Name=Install Debian.*/Name=Install ROCKER-OS/' \
+    -e 's/^Comment=.*/Comment=Install ROCKER-OS to your computer/' \
+    -e 's/^Icon=.*/Icon=rocker-os/' "$f"
+done

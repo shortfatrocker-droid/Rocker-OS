@@ -1,0 +1,15 @@
+#!/bin/sh
+# Puts the horns on the start button once per user.
+mark="$HOME/.config/rocker-os-startbutton-set"
+[ -e "$mark" ] && exit 0
+script='panels().forEach(function(p){p.widgets().forEach(function(w){if(w.type=="org.kde.plasma.kickoff"){w.currentConfigGroup=["General"];w.writeConfig("icon","rocker-os");w.reloadConfig();}});});'
+i=0
+while [ "$i" -lt 30 ]; do
+  sleep 2
+  if gdbus call --session --dest org.kde.plasmashell --object-path /PlasmaShell \
+       --method org.kde.PlasmaShell.evaluateScript "$script" >/dev/null 2>&1; then
+    mkdir -p "$HOME/.config" && touch "$mark"
+    exit 0
+  fi
+  i=$((i+1))
+done

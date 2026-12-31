@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Install Android App
+Exec=rocker-os-apk %f
+MimeType=application/vnd.android.package-archive;
+NoDisplay=true

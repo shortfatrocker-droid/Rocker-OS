@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+# Keep ID=debian so third-party tools still recognise the system.
+dpkg-divert --add --rename --divert /usr/lib/os-release.debian /usr/lib/os-release
+sed -e 's/^PRETTY_NAME=.*/PRETTY_NAME="ROCKER-OS 0.4"/' \
+    -e 's/^NAME=.*/NAME="ROCKER-OS"/' \
+    /usr/lib/os-release.debian > /usr/lib/os-release
+echo 'LOGO=rocker-os' >> /usr/lib/os-release
+echo rocker-os > /etc/hostname
+grep -q '^branding:' /etc/calamares/settings.conf
+sed -i 's/^branding:.*/branding: rocker-os/' /etc/calamares/settings.conf
+gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+plymouth-set-default-theme rocker-os
+update-initramfs -u

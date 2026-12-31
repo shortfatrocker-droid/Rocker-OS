@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=ROCKER-OS start button
+Exec=rocker-os-startbutton
+OnlyShowIn=KDE;

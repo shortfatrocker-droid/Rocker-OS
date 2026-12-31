@@ -1,0 +1,11 @@
+#!/bin/sh
+# Visible names only. Package sources, ID=debian and licences are left alone.
+set -e
+echo 'ROCKER-OS \n \l' > /etc/issue
+echo 'ROCKER-OS' > /etc/issue.net
+echo 'Welcome to ROCKER-OS.' > /etc/motd
+sed -i -e '/_URL=/d' /usr/lib/os-release
+grep -rlE '^(Name|GenericName|Comment)(\[[^]]*\])?=.*Debian' /usr/share/applications |
+while read -r f; do
+  sed -i -E '/^(Name|GenericName|Comment)(\[[^]]*\])?=/ s/Debian( GNU\/Linux)?/ROCKER-OS/g' "$f"
+done

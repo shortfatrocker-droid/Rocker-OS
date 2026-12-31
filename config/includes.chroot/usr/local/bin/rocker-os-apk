@@ -1,0 +1,18 @@
+#!/bin/sh
+fail() { kdialog --error "$1"; exit 1; }
+[ -f "$1" ] || fail "No APK file selected."
+[ "$XDG_SESSION_TYPE" = wayland ] || fail "Android apps need a Wayland session."
+if [ ! -f /var/lib/waydroid/waydroid.cfg ]; then
+  rocker-os-setup-android || exit 1
+fi
+if ! waydroid status | grep -q "Session:.*RUNNING"; then
+  waydroid session start >/dev/null 2>&1 &
+fi
+i=0
+until [ "$(waydroid prop get sys.boot_completed 2>/dev/null)" = 1 ]; do
+  i=$((i+1))
+  [ "$i" -le 90 ] || fail "Android did not start."
+  sleep 2
+done
+waydroid app install "$(realpath "$1")" || fail "Could not install the app."
+kdialog --passivepopup "Install request sent to Android." 5
